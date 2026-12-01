@@ -115,3 +115,14 @@ play-store-assets/*
 !play-store-assets/
 !play-store-assets/README.md
 !play-store-assets/ultralytics-yolo-feature-graphic.png
+
+# Release binaries (exceed GitHub 100MB limit; distribute via Releases)
+*.apk
+*.aab
+
+# Custom Chitra Repair AI workshop weights
+!Weight/
+!Weight/*.tflite
+!example/assets/models/
+!example/assets/models/*.tflite
+weights/

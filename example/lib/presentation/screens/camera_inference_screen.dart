@@ -26,8 +26,15 @@ class CameraInferenceScreen extends StatefulWidget {
 }
 
 class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
+  static const _defaultCustomModel = YOLOInstalledModel(
+    id: 'chitra_mod2',
+    name: 'PT Chitra Paratama (Workshop AI)',
+    task: YOLOTask.detect,
+    path: 'assets/models/mod2.tflite',
+  );
+
   String? _versionLabel;
-  YOLOInstalledModel? _model;
+  YOLOInstalledModel? _model = _defaultCustomModel;
   StreamSubscription<Uri>? _links;
   StreamSubscription<DownloadProgress>? _progress;
   String? _importId;
@@ -38,6 +45,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
   void initState() {
     super.initState();
     _loadVersion();
+    unawaited(YOLOModelManager.saveInstalledModel(_defaultCustomModel));
     _links = AppLinks().uriLinkStream.listen(
       (uri) => unawaited(_importModel(uri.toString())),
     );
@@ -224,6 +232,51 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
             onCapture: _onCapture,
             model: _model,
             onImportModel: _importModel,
+          ),
+          // PT Chitra Paratama Corporate Live Status
+          SafeArea(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                margin: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                decoration: BoxDecoration(
+                  color: const Color(0xDD0F172A),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFF334155), width: 1),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black45,
+                      blurRadius: 6,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF10B981),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'PT CHITRA PARATAMA · WORKSHOP LIVE AI',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.6,
+                        color: Color(0xFFF8FAFC),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
           if (_importId != null)
             Positioned.fill(
